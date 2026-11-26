@@ -2,6 +2,9 @@
 
 Parte 2 do projeto de POO
 
+# refs interessantes:
+https://refactoring.guru/design-patterns/factory-method
+
 ## Estrutura do Projeto
 
 ```text
