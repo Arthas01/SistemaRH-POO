@@ -1,8 +1,8 @@
 id;tipo;nome;setor;funcao;salarioFixo;valorHora;horasTrabalhadas
-1;ASSALARIADO;Ana Silva;Financeiro;Analista;4200;;
-2;HORISTA;Pedro;Engenharia;Junior;;10;40
+1;ASSALARIADO;Arthur Silva;Financeiro;Analista;4200;;
+2;HORISTA;Dante;Engenharia;Junior;;10;40
 3;ASSALARIADO;ArthurB;RH;Junior;5000;;
-4;HORISTA;Beatriz Costa;TI;Suporte;;18;160
+4;HORISTA;Beatriz Costa;TI;Suporte;;10;160
 5;ASSALARIADO;Carlos Mendes;Engenharia;Desenvolvedor Pleno;6500;;
 6;HORISTA;Daniela Souza;Financeiro;Assistente;;15;150
 7;ASSALARIADO;Eduardo Lima;Operacoes;Coordenador;7800;;
@@ -13,4 +13,3 @@ id;tipo;nome;setor;funcao;salarioFixo;valorHora;horasTrabalhadas
 12;HORISTA;Juliana Santos;Administrativo;Recepcionista;;11;140
 13;ASSALARIADO;Lucas Ferreira;Financeiro;Assistente;2800;;
 14;HORISTA;Mariana Ribeiro;TI;Estagiaria;;14;100
-15;ASSALARIADO;Rafael Costa;Engenharia;Gerente;9500;;

@@ -4,37 +4,52 @@ import src.manager.Folha;
 import src.persistent.FuncionarioRepository;
 
 import java.io.IOException;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-
-//import java.time.LocalTime;
-//import java.time.format.DateTimeFormatter;
+import java.util.function.Consumer;
 
 public class Autosave {
 
     private static final int INTERVALO_SEGUNDOS = 30;
+    private static final DateTimeFormatter HORA_FMT =
+        DateTimeFormatter.ofPattern("HH:mm:ss");
 
     private final Folha folha;
     private final FuncionarioRepository repository;
+    private final Consumer<String> logger;
 
     private ScheduledExecutorService executor;
 
-
-    // CONSTRUTOR
+    // CONSTRUTOR PADRÃO (COMPATÍVEL COM CLI ORIGINAL)
     public Autosave(
         Folha folha,
         FuncionarioRepository repository
     ) {
-        this.folha = folha;
-        this.repository = repository;
+        this(folha, repository, System.out::println);
     }
 
+    // CONSTRUTOR COM LOGGER CUSTOMIZADO (USADO PELA TUI)
+    public Autosave(
+        Folha folha,
+        FuncionarioRepository repository,
+        Consumer<String> logger
+    ) {
+        this.folha = folha;
+        this.repository = repository;
+        this.logger = logger != null ? logger : msg -> {};
+    }
 
     // INICIA O AUTOSAVE
     public void iniciar() {
 
-        executor = Executors.newSingleThreadScheduledExecutor();
+        executor = Executors.newSingleThreadScheduledExecutor(r -> {
+            Thread t = new Thread(r, "SistemaRH-Autosave");
+            t.setDaemon(true);
+            return t;
+        });
 
         executor.scheduleAtFixedRate(
             this::salvar,
@@ -43,9 +58,10 @@ public class Autosave {
             TimeUnit.SECONDS
         );
 
-        System.out.println(
-            "[Auto-save]" + INTERVALO_SEGUNDOS + " segundos.");}
-
+        logger.accept(
+            "[Auto-save] Ativo (a cada " + INTERVALO_SEGUNDOS + "s)"
+        );
+    }
 
     // TAREFA EXECUTADA PELA THREAD
     private void salvar() {
@@ -56,21 +72,16 @@ public class Autosave {
                 folha.getFuncionarios()
             );
 
-            /*String horario = LocalTime.now().format(
-                DateTimeFormatter.ofPattern("HH:mm:ss")
-            );*/
-
-            System.out.println(
-                "[Auto-save]");
+            String horario = LocalTime.now().format(HORA_FMT);
+            logger.accept("[Auto-save] Salvo às " + horario);
 
         } catch (IOException e) {
 
-            System.out.println(
+            logger.accept(
                 "[Auto-save] Erro ao salvar: " + e.getMessage()
             );
         }
     }
-
 
     // ENCERRA A THREAD E SALVA OS DADOS
     public void encerrar() {
@@ -98,6 +109,6 @@ public class Autosave {
         // Salvamento final
         salvar();
 
-        System.out.println("[Auto-save] Encerrado.");
+        logger.accept("[Auto-save] Encerrado.");
     }
 }
