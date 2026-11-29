@@ -1,4 +1,5 @@
 # SistemaRH-POO (com TUI Interativa + Suporte a Mouse)
+## Feito com IA p/ teste do meu sistema, então não deve estar muito maneiro (Modelo usado: Hydrogen[do gemini] racicinio alto) 
 
 Parte 2 do trabalho de POO — Sistema de Gestão de Recursos Humanos e Folha de Pagamento em Java, agora com **Interface Textual (TUI) interativa com suporte completo a mouse e teclado** (`src.TuiMain`), mantendo intacta a interface CLI original (`src.Main`).
 
